@@ -48,3 +48,5 @@ tests/
 Build the `Dockerfile` and set `BACKEND_URL` when you run it. It is read at run time, so the same build works anywhere. The site must use HTTPS, or phones will not offer to install the app and sign-in will not work.
 
 Only the web server in front of this app should be able to reach it, and that server must set `X-Forwarded-For` itself. The backend uses that address to limit tries per visitor.
+
+For Vercel, follow "On Vercel" in the README of the backend. This project needs `BACKEND_URL` and `PROXY_SECRET`.
