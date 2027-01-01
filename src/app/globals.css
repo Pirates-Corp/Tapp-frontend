@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light dark;
+}
+/* shadcn/ui colour names, in the trial app's magenta and measuring-tape yellow. */
+@theme {
+  --font-sans: 'Anek Latin Variable', system-ui, sans-serif;
+  --color-background: light-dark(#fff, #1d0b14);
+  --color-foreground: light-dark(#2a0c1b, #fbeaf1);
+  --color-card: light-dark(#fff, #28101a);
+  --color-card-foreground: light-dark(#2a0c1b, #fbeaf1);
+  --color-popover: light-dark(#fff, #28101a);
+  --color-popover-foreground: light-dark(#2a0c1b, #fbeaf1);
+  --color-primary: #b3124f;
+  --color-primary-foreground: #fff;
+  --color-secondary: light-dark(#fdeef4, #32141f);
+  --color-secondary-foreground: light-dark(#2a0c1b, #fbeaf1);
+  --color-muted: light-dark(#fdeef4, #32141f);
+  --color-muted-foreground: light-dark(#6f4a5b, #cda5b7);
+  --color-accent: light-dark(#fdeef4, #3b1826);
+  --color-accent-foreground: light-dark(#2a0c1b, #fbeaf1);
+  --color-destructive: light-dark(#8a3b00, #ffc08a);
+  --color-border: light-dark(#efd0dd, #542737);
+  --color-input: light-dark(#b98a9e, #80505f);
+  --color-ring: light-dark(#b3124f, #ffd338);
+  /* Our own additions */
+  --color-deep: #7d0a36;
+  --color-link: light-dark(#a50f48, #ff9dbf);
+  --color-tape: #ffd338;
+  --color-tick: #4a3500;
+  --color-warn: light-dark(#8a3b00, #ffc08a);
+  --color-warnbg: light-dark(#ffecd9, #4a2810);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: clip;
+  }
+  h1 {
+    @apply text-[clamp(32px,6vw,46px)] leading-[1.05] font-bold text-balance;
+  }
+  h2 {
+    @apply text-[26px] leading-[1.15] font-bold;
+  }
+  h3 {
+    @apply text-lg leading-snug font-semibold;
+  }
+  button:not(:disabled),
+  select,
+  label[for] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-tape);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-deep);
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1160px] px-4;
+  }
+  .note {
+    @apply rounded-[10px] bg-muted px-3.5 py-3;
+  }
+  .error {
+    @apply rounded-lg bg-warnbg px-3 py-2.5 font-medium text-warn;
+  }
+  .row-line {
+    @apply border-t border-border py-3.5;
+  }
+  .option {
+    @apply disabled:opacity-60 grid w-full content-start gap-1.5 rounded-[10px] border border-border bg-card p-3 text-left aria-pressed:border-primary aria-pressed:bg-muted aria-pressed:shadow-[inset_0_0_0_1px_var(--color-primary)];
+  }
+  .options {
+    @apply grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-2.5;
+  }
+  /* The measuring tape fills up as a slot is booked. */
+  .tape > i {
+    background:
+      repeating-linear-gradient(90deg, var(--color-tick) 0 1px, transparent 1px 9px) 0 100%/100% 7px no-repeat,
+      repeating-linear-gradient(90deg, var(--color-tick) 0 1.5px, transparent 1.5px 45px) 0 100%/100% 13px no-repeat,
+      var(--color-tape);
+  }
+  .tape-over > i {
+    box-shadow: inset -14px 0 0 #d3410b;
+  }
+  .step-on > i {
+    background:
+      repeating-linear-gradient(0deg, var(--color-tick) 0 1px, transparent 1px 8px) 100% 0/12px 100% no-repeat,
+      repeating-linear-gradient(0deg, var(--color-tick) 0 1.5px, transparent 1.5px 40px) 100% 0/20px 100% no-repeat,
+      var(--color-tape) !important;
+  }
+}
