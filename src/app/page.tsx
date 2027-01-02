@@ -9,9 +9,12 @@ export default function Home() {
         <div className="grid gap-4">
           <h1>Your tailoring shop, online</h1>
           <p className="max-w-[46ch]">Share one link. Customers see what you stitch, book a slot and follow their order, and you stop overbooking yourself.</p>
-          <div>
-            <Link href="/login" className={buttonVariants({ variant: 'tape' })}>
-              Sign in as a tailor
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/register" className={buttonVariants({ variant: 'tape' })}>
+              Register your shop
+            </Link>
+            <Link href="/login" className={buttonVariants({ variant: 'link', className: 'text-white' })}>
+              Log in
             </Link>
           </div>
           <p className="text-sm">Booking as a customer? Open the link your tailor sent you.</p>

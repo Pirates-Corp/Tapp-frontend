@@ -14,7 +14,7 @@ npm run dev              # http://localhost:3000
 
 | Page | Who uses it |
 | --- | --- |
-| `/login` | Tailors sign in with an emailed code or Google |
+| `/register`, `/login`, `/forgot-password` | Tailors register and log in with a password or Google |
 | `/admin` | The tailor's orders, slots, customers, messages and products |
 | `/s/SHOP` | A shop's showcase and booking form |
 | `/t/TOKEN` | Order tracking for a customer |
