@@ -104,7 +104,7 @@ function Header({ title }: { title: string }) {
       <div className="wrap flex min-h-14 items-center justify-between gap-3 py-1.5">
         <b className="min-w-0 text-lg leading-tight break-words">{title}</b>
         <Button type="button" variant="link" className="text-white" onClick={signOut}>
-          Sign out
+          Log out
         </Button>
       </div>
     </header>

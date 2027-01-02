@@ -17,7 +17,7 @@ interface Invite {
   createdAt: string
 }
 
-/** For the owner of the platform: which tailors may create a shop. */
+/** For the owner of the platform. */
 export function InvitesPage() {
   const isAdmin = !!useMe().data?.user?.isAdmin
   const { data: invites } = useSWR(isAdmin ? '/invites' : null, api<Invite[]>)
@@ -29,7 +29,7 @@ export function InvitesPage() {
     <div className="grid max-w-[640px] gap-5">
       <div>
         <h1>Invite tailors</h1>
-        <p className="mt-2 text-muted-foreground">Only invited tailors can create a shop. They get an email with the link to sign in.</p>
+        <p className="mt-2 text-muted-foreground">Any tailor can register. An invitation emails them the link to do it.</p>
       </div>
       <form
         className="grid gap-3"
